@@ -1,4 +1,5 @@
-﻿FROM node:20-bookworm-slim AS frontend-build
+
+FROM node:20-bookworm-slim AS frontend-build
 
 WORKDIR /app/frontend
 
@@ -17,6 +18,7 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY backend/ /app/backend/
+COPY data/ /app/data/
 COPY --from=frontend-build /app/frontend/dist /app/frontend/dist
 
 WORKDIR /app/backend
